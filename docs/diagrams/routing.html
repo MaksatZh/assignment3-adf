@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;padding:24px;width:1240px;font:16px/1.35 system-ui,sans-serif;color:#1d2433;background:#fff}
+.b{border:2px solid #b9c0cb;border-radius:8px;padding:10px 14px;background:#fff}.b>b{display:block}.b small{color:#5c6577;display:block}
+code{font:600 15px ui-monospace,Consolas,monospace}
+.guard{border-color:#b3541e;background:#fdf6f0}.guard>b{color:#b3541e}.layout{border-color:#1f5fae;background:#f2f7fd}.layout>b{color:#1f5fae}
+.row{display:grid;gap:12px;margin-top:10px;align-items:start}.stack{display:grid;gap:10px;margin-top:10px}
+.legend{display:flex;gap:26px;margin-top:16px;color:#5c6577}.legend i{display:inline-block;width:16px;height:16px;border:2px solid;border-radius:4px;vertical-align:-3px;margin-right:7px}
+</style>
+<div class="b" style="margin-bottom:12px"><code>/login</code> <span style="color:#5c6577">открыт всем, после входа возвращает на исходный адрес</span></div>
+<div class="b guard"><b>RequireAuth: есть ли сессия? Нет: переход на /login</b>
+<div class="b layout" style="margin-top:10px"><b>AppLayout: меню, пользователь, журнал запросов</b>
+<div class="row" style="grid-template-columns:1.12fr 1fr 1.02fr 1.12fr">
+ <div class="b layout"><b>ConceptsPage</b><code>/concepts?q&amp;section</code><small>список понятий слева</small>
+  <div class="stack"><div class="b"><code>index</code><small>карта онтологии</small></div>
+  <div class="b layout"><b>ConceptPage</b><code>:conceptId</code><small>заголовок и вкладки</small><div class="stack"><div class="b"><code>index</code><small>обзор</small></div><div class="b"><code>relations</code><small>связи, ?status&amp;type&amp;page</small></div></div></div></div></div>
+ <div class="stack" style="margin:0"><div class="b layout"><b>RelationsPage</b><code>/relations</code><small>?q&amp;status&amp;section&amp;type &amp;author&amp;page</small><div class="stack"><div class="b"><code>:relationId</code><small>карточка рядом со списком</small></div></div></div>
+  <div class="b guard"><b>RequirePermission</b><small>relation:propose</small><div class="stack"><div class="b"><code>/relations/new</code><small>новая связь</small></div></div></div></div>
+ <div class="b guard"><b>RequirePermission</b><small>relation:review</small><div class="stack"><div class="b layout"><b>ReviewPage</b><code>/review</code><small>?q&amp;section&amp;type&amp;page</small><div class="stack"><div class="b"><code>:relationId</code><small>карточка и решение эксперта</small></div></div></div></div></div>
+ <div class="b guard"><b>RequirePermission</b><small>user:manage</small><div class="stack"><div class="b layout"><b>AdminPage</b><code>/admin</code><small>вкладки</small><div class="stack"><div class="b"><code>users</code><small>роли и доступ</small></div><div class="b guard"><b>RequirePermission</b><small>section:manage</small><div class="stack"><div class="b"><code>sections</code><small>разделы онтологии</small></div></div></div></div></div></div></div>
+</div></div></div>
+<div class="legend"><span><i style="border-color:#1f5fae;background:#f2f7fd"></i>общий каркас с Outlet</span><span><i style="border-color:#b3541e;background:#fdf6f0"></i>проверка доступа</span><span><i style="border-color:#b9c0cb"></i>страница</span></div></html>
